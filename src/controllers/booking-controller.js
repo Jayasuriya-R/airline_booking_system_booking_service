@@ -1,25 +1,39 @@
 const {BookingService} = require('../services')
 const { StatusCodes } = require('http-status-codes')
-const { ErrorResponse } = require('../utils/common')
 const { SuccessResponse } = require('../utils/common')
+const { ErrorResponse } = require('../utils/common')
 
 async function createBooking(req,res){
    const data = {
       flightId:req.body.flightId,
-      seats:req.body.seats
+      seats:req.body.seats,
+      userId:req.body.userId
    }
-   try {
-      const response = await BookingService.createBooking(data)
-      SuccessResponse.data = response;
-      SuccessResponse.message = 'Successfully created the booking'
-      return res.status(StatusCodes.OK).json(SuccessResponse)
-   } catch (error) {
-      ErrorResponse.error = error;
-      ErrorResponse.message = 'Something went wrong while booking flight'
-     return res.status(error.statusCode).json(ErrorResponse)
-   }
+   const response = await BookingService.createBooking(data)
+   return res
+      .status(StatusCodes.OK)
+      .json(SuccessResponse('Successfully created the booking', response))
 }
 
+async function makePayment(req,res){
+   const data = {
+      bookingId:req.body.bookingId,
+      userId:req.body.userId,
+      totalCost:req.body.totalCost
+   }
+   try{
+      const response = await BookingService.makePayment(data)
+   return res
+      .status(StatusCodes.OK)
+      .json(SuccessResponse('Successfully made the payment', response))
+   }catch(error){
+       ErrorResponse.error = error;
+      ErrorResponse.message = 'Something went wrong while creating Payments'
+     return res.status(error.statusCode).json(ErrorResponse)
+   }
+   
+}
 module.exports ={
-    createBooking
+    createBooking,
+    makePayment
 }

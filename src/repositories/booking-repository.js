@@ -13,11 +13,32 @@ class BookingRepository extends CrudRepository{
             noOfSeats:data.seats,
             totalCost:data.totalCost
         }
-      try {
-        const response = await Booking.create(payload,{transaction:transaction})
-      } catch (error) {
-        return error
-      }
+      return Booking.create(payload,{transaction:transaction})
+    }
+    async getBooking(data,transaction){
+        try{
+        const record = await Booking.findByPk(data.bookingId,{transaction:transaction});
+        return record;
+        }catch(error){
+            throw error
+        }
+    }
+
+    async updateBooking(id,data,transaction){
+         try {
+            const response = await Booking.update(data,{
+                where:{
+                    id:id
+                }
+            },{ transaction:transaction});
+            if(response[0] === 0){
+                throw new AppError("Requested resource not found",StatusCodes.NOT_FOUND)
+            }
+            return response
+        } catch (error) {
+            logger.error('Something went wrong in the Crud Repo:update');
+            throw error;
+        }
     }
 }
 
