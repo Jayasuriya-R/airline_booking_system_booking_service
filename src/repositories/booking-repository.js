@@ -1,6 +1,8 @@
 const CrudRepository = require('./crud-repository')
 const {Booking} = require('../models')
-
+const {Op} = require('sequelize')
+const { BOOKING_STATUS } = require('../utils/constant');
+const { BOOKED, CANCELLED } = BOOKING_STATUS;
 class BookingRepository extends CrudRepository{
     constructor(){
         super(Booking)
@@ -38,6 +40,24 @@ class BookingRepository extends CrudRepository{
         } catch (error) {
             logger.error('Something went wrong in the Crud Repo:update');
             throw error;
+        }
+    }
+
+    async cancelOldBookings(time){
+        try{
+            const respone =  await Booking.update({status:CANCELLED},{
+                where:{
+                    [Op.and]:
+                    [
+                        {status:{[Op.ne]:BOOKED}},
+                        {createdAt:{[Op.lt]:time}},
+                        {status:{[Op.ne]:CANCELLED}}
+                    ]
+                }
+            })
+            return respone;
+        }catch(error){
+            throw error
         }
     }
 }
