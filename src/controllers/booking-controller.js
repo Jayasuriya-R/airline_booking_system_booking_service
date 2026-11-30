@@ -33,7 +33,21 @@ async function makePayment(req,res){
    }
    
 }
+
+async function getBooking(req,res){
+   try{
+      const response = await BookingService.getBooking(req.params.id);
+      return res
+         .status(StatusCodes.OK)
+         .json(SuccessResponse('Successfully fetched the booking', response))
+   } catch (error) {
+      ErrorResponse.error = error;
+      ErrorResponse.message = 'Something went wrong while fetching the booking';
+      return res.status(error.statusCode).json(ErrorResponse);
+   }
+}
 module.exports ={
     createBooking,
-    makePayment
+    makePayment,
+    getBooking
 }

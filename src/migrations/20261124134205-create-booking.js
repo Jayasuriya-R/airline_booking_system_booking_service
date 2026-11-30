@@ -17,9 +17,15 @@ module.exports = {
         allowNull:false
       },
       userId: {
-        type: Sequelize.INTEGER,
-        allowNull:false
-      },
+  type: Sequelize.INTEGER,
+  allowNull: false,
+  references: {
+    model: 'Users',
+    key: 'id'
+  },
+  onUpdate: 'CASCADE',
+  onDelete: 'RESTRICT'
+},
       status: {
         type: Sequelize.ENUM,
         allowNull:false,
