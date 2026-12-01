@@ -8,4 +8,6 @@ module.exports = {
   SEARCH_SERVICE:process.env.SEARCH_SERVICE || 'http://localhost:3000',
   JWT_SECRET: process.env.JWT_SECRET || 'your_secret_key',
   JWT_EXPIRES_IN: process.env.JWT_EXPIRES_IN || '15m',
+  MESSAGE_QUEUE_URL: process.env.MESSAGE_QUEUE_URL || '',
+  MESSAGE_QUEUE_NAME: process.env.MESSAGE_QUEUE_NAME || '',
 };

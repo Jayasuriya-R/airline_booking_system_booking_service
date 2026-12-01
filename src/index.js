@@ -2,6 +2,7 @@ const app = require('./app');
 const { serverConfig, logger } = require('./config');
 const db = require('./models');
 const scheduleCron = require('./utils/cron/cron-jobs');
+const {connectQueue} = require('./utils/queue');
 
 async function start() {
   try {
@@ -16,6 +17,7 @@ async function start() {
   app.listen(serverConfig.PORT, () => {
     logger.info(`App started on port: ${serverConfig.PORT}`);
     scheduleCron();
+    connectQueue();
   });
 }
 
