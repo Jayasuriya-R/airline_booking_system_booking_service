@@ -10,4 +10,8 @@ module.exports = {
   JWT_EXPIRES_IN: process.env.JWT_EXPIRES_IN || '15m',
   MESSAGE_QUEUE_URL: process.env.MESSAGE_QUEUE_URL || '',
   MESSAGE_QUEUE_NAME: process.env.MESSAGE_QUEUE_NAME || '',
+  REDIS_HOST : process.env.REDIS_HOST,
+    REDIS_PORT : process.env.REDIS_PORT,
+    REDIS_USERNAME : process.env.REDIS_USERNAME,
+    REDIS_PASSWORD : process.env.REDIS_PASSWORD
 };

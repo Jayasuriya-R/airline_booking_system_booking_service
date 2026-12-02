@@ -31,6 +31,7 @@
     "jsonwebtoken": "^9.0.3",
     "mysql2": "^3.24.6",
     "node-cron": "^4.6.0",
+    "redis": "^6.4.0",
     "sequelize": "^6.37.8",
     "sequelize-cli": "^6.6.5",
     "winston": "^3.19.0"
